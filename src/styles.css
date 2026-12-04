@@ -1,0 +1,166 @@
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow-y: auto;
+}
+
+.App {
+  font-family: sans-serif;
+  text-align: center;
+  min-height: 100vh;
+  flex-direction: column;
+  padding-bottom: 100px;
+
+  .menu-table {
+    border: 2px solid #555;
+  }
+
+  .header {
+    position: relative;
+    background-color: #c7c7c7;
+    height: 150px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .restaurant-name {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    white-space: nowrap;
+    margin: 0;
+  }
+  .searcher {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+  }
+
+  .menu-layout {
+    display: flex;
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .sideBar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    height: auto;
+    padding: 15px;
+    box-sizing: border-box;
+    background-color: #eeeeee;
+  }
+
+  .menu-content {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+}
+
+/* 3 dishes per row when app is full screen */
+.menu-list {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 20px;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* 2 dishes per row when app is minimized*/
+@media (max-width: 700px) {
+  .menu-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+/* 1 dish per row when app is REALLY minimized*/
+@media (max-width: 450px) {
+  .menu-list {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+.dish-card {
+  min-width: 0;
+}
+
+.dish-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.add-to-cart {
+  margin-left: 10px;
+}
+
+.orders-page {
+  padding: 20px;
+}
+
+.order-card {
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  padding: 20px;
+  margin: 20px auto;
+  max-width: 600px;
+  text-align: left;
+}
+
+.change-page-type {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  padding: 10px 15px;
+  cursor: pointer;
+  z-index: 1000;
+}
+
+
+.trolley-layout {
+  position: fixed;
+  bottom: 0;
+  height: 100px;
+  width: 100%;
+  /* left: 0; */
+  background-color: #f5f5f5;
+  z-index: 1000;
+  /* padding: 55px; */
+  /* box-shadow: 0 -3px 10px rgba(0, 0, 0, 0.15); */
+  display: flex;
+  align-items: center;
+  /* justify-content: space-between; */
+}
+
+.menu-editor {
+  max-width: 550px;
+  margin: 40px auto;
+  padding: 30px;
+}
+
+.menu-editor input,
+.menu-editor select,
+.menu-editor textarea {
+  width: 100%;
+  padding: 12px;
+}
